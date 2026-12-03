@@ -1,0 +1,166 @@
+.reasons-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.hang-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.hang-photo {
+  background: var(--white);
+  padding: 8px 8px 14px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.hang-photo:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.hang-photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.hang-photo:hover {
+  transform: scale(1.04) rotate(0deg);
+}
+
+.hang-photo img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  display: block;
+}
+
+.reasons-box {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  padding: 24px;
+  max-height: 440px;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 107, 157, 0.25);
+}
+
+.reason-item {
+  background: var(--bg);
+  padding: 14px 18px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  border-left: 4px solid var(--pink);
+}
+
+@media (max-width: 768px) {
+  .reasons-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+.reasons-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-radius: 32px;
+  padding: 36px 28px;
+  max-width: 860px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 107, 157, 0.22);
+}
+
+.reasons-box {
+  text-align: left;
+}
+/* === Стили для третьего раздела (reasons.html) === */
+.reasons-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-radius: 32px;
+  padding: 36px 28px;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 107, 157, 0.22);
+}
+
+.reasons-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.hang-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.hang-photo {
+  background: var(--white);
+  padding: 8px 8px 14px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.hang-photo:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.hang-photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.hang-photo:hover {
+  transform: scale(1.04) rotate(0deg);
+}
+
+.hang-photo img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  display: block;
+}
+
+.reasons-box {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  padding: 20px;
+  max-height: 360px;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 107, 157, 0.25);
+}
+
+.reason-item {
+  background: var(--bg);
+  padding: 13px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-left: 4px solid var(--pink);
+}
+
+@media (max-width: 768px) {
+  .reasons-wrap {
+    grid-template-columns: 1fr;
+  }
+}

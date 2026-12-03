@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Письмо для тебя 💌</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .letter-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      padding: 36px 32px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 107, 157, 0.24);
+    }
+    .celebration-gif {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 22px;
+      margin: 0 auto 16px;
+      display: block;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(232, 67, 121, 0.2);
+    }
+    .letter-box {
+      background: #fffdf9;
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin: 20px 0 24px;
+      text-align: left;
+      border: 2px dashed rgba(255, 107, 157, 0.35);
+      line-height: 1.8;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .letter-box p {
+      margin-bottom: 14px;
+    }
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+    .letter-signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.95rem;
+      color: var(--pink-dark);
+      text-align: right;
+      margin-top: 12px;
+    }
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 24px;
+      animation: flyHeart 1.4s ease-out forwards;
+    }
+    @keyframes flyHeart {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.7);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(25deg);
+      }
+    }
+  </style>
+</head>
+<body class="blur-in-start">
+
+  <div id="floating-bg"></div>
+
+  <nav class="page-nav">
+    <a href="index.html">Главная</a>
+    <a href="gallery.html">Фото</a>
+    <a href="reasons.html">Причины</a>
+    <a href="letter.html" class="active">Письмо</a>
+  </nav>
+
+  <section id="letter" class="page">
+    <div class="letter-card">
+      <img src="celebration.gif" alt="Праздник" class="celebration-gif" />
+
+      <h2 class="gallery-title">С Днём Рождения, моя зая! 💖</h2>
+      <p class="gallery-hint">Несколько слов от всего сердца ✨</p>
+
+      <div class="letter-box">
+        <p>Моя зая, спасибо, что ты есть в моей жизни. Поздравляю тебя с Днём Рождения! Я очень хочу, чтобы наши отношения переросли в ту самую совместную жизнь, о которой мы вместе мечтали.</p>
+        <p>Каждая наша ссора это для меня испытание. Прости меня за моменты, когда я был неправ или ошибался. Но в жизни я понял одно: я ни на секунду не ошибся, когда выбрал тебя, и я очень сильно тебя люблю.</p>
+        <p>Пусть этот день станет для тебя самым лучшим, потому что мы вместе  и будем всегда вместе. Очень люблю тебя, зая моя! ❤️</p>
+        <div class="letter-signature">Твой любящий парень 💕</div>
+      </div>
+
+      <div class="gallery-actions">
+        <a href="reasons.html" class="nav-btn btn-secondary">← Назад</a>
+        <button id="celebrateBtn" class="nav-btn" type="button">Запустить салют 💖</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Личная записка -->
+  <button id="noteBtn" class="note-btn" type="button" title="Маленькая записка">
+    <span class="note-icon">💌</span>
+  </button>
+
+  <div id="noteOverlay" class="note-overlay">
+    <div class="note-paper">
+      <button id="noteClose" class="note-close" type="button">✕</button>
+      <h3 class="note-title">Ваша личная записка 📝</h3>
+      <p class="note-hint">Напишите сюда любое желание или мысль  она сохранится здесь!</p>
+      <textarea id="noteTextarea" class="note-textarea" placeholder="Моё желание на этот год..."></textarea>
+      <span id="noteSaved" class="note-saved">Сохранено ✨</span>
+    </div>
+  </div>
+
+  <!-- Музыка -->
+  <button id="musicBtn" class="music-btn" type="button" title="Включить музыку">
+    <span class="music-icon">🎵</span>
+  </button>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+  <script>
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    if (celebrateBtn) {
+      celebrateBtn.addEventListener('click', () => {
+        const emojis = ['💖', '💕', '✨', '🌸', '🥰', '🎉', '❤️'];
+        for (let i = 0; i < 36; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-heart';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = '50%';
+          el.style.top = '65%';
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 100 + Math.random() * 260;
+          el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--dy', `${Math.sin(angle) * dist - 80}px`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1450);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

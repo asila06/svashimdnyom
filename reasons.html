@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Почему я вас люблю 💖</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .reasons-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      padding: 36px 28px;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 107, 157, 0.22);
+    }
+    .reasons-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .hang-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .hang-photo {
+      background: #ffffff;
+      padding: 8px 8px 14px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(232, 67, 121, 0.14);
+      transition: transform 0.25s ease;
+    }
+    .hang-photo:nth-child(odd) { transform: rotate(-2deg); }
+    .hang-photo:nth-child(even) { transform: rotate(2deg); }
+    .hang-photo:hover { transform: scale(1.04) rotate(0deg); }
+    .hang-photo img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+    }
+    .reasons-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 18px;
+      max-height: 360px;
+      overflow-y: auto;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(232, 67, 121, 0.12);
+      border: 1px solid rgba(255, 107, 157, 0.25);
+    }
+    .reason-item {
+      background: #fff5f8;
+      padding: 13px 16px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      border-left: 4px solid #ff6b9d;
+    }
+    @media (max-width: 768px) {
+      .reasons-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="blur-in-start">
+
+  <div id="floating-bg"></div>
+
+  <nav class="page-nav">
+    <a href="index.html">Главная</a>
+    <a href="gallery.html">Фото</a>
+    <a href="reasons.html" class="active">Причины</a>
+    <a href="letter.html">Письмо</a>
+  </nav>
+
+  <section id="reasons" class="page">
+    <div class="reasons-card">
+      <h2 class="gallery-title">10 причин, почему вы особенная 💕</h2>
+      <p class="gallery-hint">Нажмите на любое фото, чтобы открыть его поближе ✨</p>
+
+      <div class="reasons-wrap">
+        <div class="hang-photos">
+          <div class="hang-photo"><img src="reason1.jpg" alt="Момент 1" /></div>
+          <div class="hang-photo"><img src="reason2.jpg" alt="Момент 2" /></div>
+          <div class="hang-photo"><img src="reason3.jpg" alt="Момент 3" /></div>
+          <div class="hang-photo"><img src="reason4.jpg" alt="Момент 4" /></div>
+        </div>
+
+        <div id="reasonsBox" class="reasons-box">
+          <div class="reason-item">1. Ваша улыбка мгновенно делает любой мой день светлее ☀️</div>
+          <div class="reason-item">2. Рядом с вами я чувствую настоящее тепло и спокойствие 🤍</div>
+          <div class="reason-item">3. Вы умеете поддержать даже тогда, когда мне непросто 🌸</div>
+          <div class="reason-item">4. Ваш смех мой самый любимый звук на свете ✨</div>
+          <div class="reason-item">5. Вы невероятно искренняя, нежная и настоящая 💖</div>
+          <div class="reason-item">6. С вами хочется строить планы и мечтать о совместном будущем 🏡</div>
+          <div class="reason-item">7. Вы вдохновляете меня становиться лучше каждый день 🌟</div>
+          <div class="reason-item">8. Даже обычная прогулка с вами превращается в праздник 🥰</div>
+          <div class="reason-item">9. Ваша доброта и забота чувствуются в каждой мелочи 🌷</div>
+          <div class="reason-item">10. Я ни разу не усомнился в своём выборе  я вас очень сильно люблю ❤️</div>
+        </div>
+      </div>
+
+      <div class="gallery-actions" style="margin-top: 24px;">
+        <a href="gallery.html" class="nav-btn btn-secondary">← Назад</a>
+        <a href="letter.html" class="nav-btn">Дальше →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="lightboxOverlay" class="lightbox-overlay">
+    <button id="lightboxClose" class="lightbox-close" type="button">✕</button>
+    <img id="lightboxImg" src="" alt="Увеличенное фото" />
+  </div>
+
+  <button id="noteBtn" class="note-btn" type="button" title="Маленькая записка">
+    <span class="note-icon">💌</span>
+  </button>
+
+  <div id="noteOverlay" class="note-overlay">
+    <div class="note-paper">
+      <button id="noteClose" class="note-close" type="button">✕</button>
+      <h3 class="note-title">Ваша личная записка 📝</h3>
+      <p class="note-hint">Напишите сюда любое желание или мысль  она сохранится здесь!</p>
+      <textarea id="noteTextarea" class="note-textarea" placeholder="Моё желание на этот год..."></textarea>
+      <span id="noteSaved" class="note-saved">Сохранено ✨</span>
+    </div>
+  </div>
+
+  <button id="musicBtn" class="music-btn" type="button" title="Включить музыку">
+    <span class="music-icon">🎵</span>
+  </button>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+  <script src="reasons.js"></script>
+</body>
+</html>

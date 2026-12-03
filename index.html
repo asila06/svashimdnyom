@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Днём Рождения! 💖</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="blur-in-start">
+
+  <div id="floating-bg"></div>
+
+  <nav class="page-nav">
+    <a href="index.html" class="active">Главная</a>
+    <a href="gallery.html">Фото</a>
+    <a href="reasons.html">Причины</a>
+    <a href="letter.html">Письмо</a>
+  </nav>
+
+  <section id="hero" class="page">
+    <div class="hero-content">
+      <div class="gif-frame">
+        <img src="hero.gif" alt="Милая гифка" />
+      </div>
+
+      <h1 class="hero-title">С Днём Рождения, <span>прекрасная!</span></h1>
+      <p class="hero-subtitle">Я подготовил для Вас небольшой сюрприз ✨</p>
+
+      <a href="gallery.html" class="nav-btn">Открыть подарок 🎁</a>
+      <div class="scroll-hint">↓</div>
+    </div>
+  </section>
+
+  <button id="noteBtn" class="note-btn" type="button" title="Маленькая записка">
+    <span class="note-icon">💌</span>
+  </button>
+
+  <div id="noteOverlay" class="note-overlay">
+    <div class="note-paper">
+      <button id="noteClose" class="note-close" type="button">✕</button>
+      <h3 class="note-title">Ваша личная записка 📝</h3>
+      <p class="note-hint">Напишите сюда любое желание или мысль  она сохранится здесь!</p>
+      <textarea id="noteTextarea" class="note-textarea" placeholder="Моё желание на этот год..."></textarea>
+      <span id="noteSaved" class="note-saved">Сохранено ✨</span>
+    </div>
+  </div>
+
+  <button id="musicBtn" class="music-btn" type="button" title="Включить музыку">
+    <span class="music-icon">🎵</span>
+  </button>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
