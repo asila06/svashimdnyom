@@ -13,7 +13,7 @@
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border-radius: 32px;
-      padding: 36px 32px;
+      padding: 36px 28px;
       max-width: 680px;
       width: 100%;
       margin: 0 auto;
@@ -34,26 +34,117 @@
     .letter-box {
       background: #fffdf9;
       border-radius: 22px;
-      padding: 28px 24px;
-      margin: 20px 0 24px;
+      padding: 26px 22px;
+      margin: 20px 0 22px;
       text-align: left;
       border: 2px dashed rgba(255, 107, 157, 0.35);
       line-height: 1.8;
       font-size: 1.02rem;
       color: var(--text);
     }
-    .letter-box p {
-      margin-bottom: 14px;
-    }
-    .letter-box p:last-child {
-      margin-bottom: 0;
-    }
+    .letter-box p { margin-bottom: 14px; }
+    .letter-box p:last-child { margin-bottom: 0; }
     .letter-signature {
       font-family: 'Caveat', cursive;
       font-size: 1.95rem;
       color: var(--pink-dark);
       text-align: right;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+    .lock-box { padding: 20px 10px; }
+    .lock-icon { font-size: 3rem; margin-bottom: 10px; }
+    .lock-input {
+      width: 180px;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--pink-light);
+      outline: none;
+      margin: 14px auto;
+      display: block;
+      color: var(--pink-dark);
+    }
+    .lock-input:focus { border-color: var(--pink); }
+    .lock-error {
+      color: #e84379;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+    .coupon-card {
+      background: linear-gradient(135deg, #fff6d6, #ffe8a3);
+      border: 2px dashed #e6a800;
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin: 0 0 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(230, 168, 0, 0.16);
+    }
+    .coupon-badge {
+      display: inline-block;
+      background: #ffb800;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    .coupon-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #6b4c00;
+      margin-bottom: 6px;
+    }
+    .coupon-desc {
+      font-size: 0.9rem;
+      color: #7d5b08;
+      margin-bottom: 14px;
+    }
+    .coupon-options {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .coupon-opt {
+      background: #ffffff;
+      border: 1.5px solid #f0c243;
+      color: #6b4c00;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .coupon-opt.selected {
+      background: #ffb800;
+      color: #ffffff;
+      border-color: #ffb800;
+    }
+    .coupon-btn {
+      background: linear-gradient(135deg, #ffb800, #e69500);
+      color: #ffffff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(230, 149, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .coupon-btn:hover { transform: scale(1.04); }
+    .coupon-btn.activated {
+      background: #28a745;
+      box-shadow: 0 6px 18px rgba(40, 167, 69, 0.3);
     }
     .burst-heart {
       position: fixed;
@@ -63,17 +154,12 @@
       animation: flyHeart 1.4s ease-out forwards;
     }
     @keyframes flyHeart {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.7);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(25deg);
-      }
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(25deg); }
     }
   </style>
 </head>
+
 <body class="blur-in-start">
 
   <div id="floating-bg"></div>
@@ -87,25 +173,52 @@
 
   <section id="letter" class="page">
     <div class="letter-card">
-      <img src="celebration.gif" alt="Праздник" class="celebration-gif" />
 
-      <h2 class="gallery-title">С Днём Рождения, моя зая! 💖</h2>
-      <p class="gallery-hint">Несколько слов от всего сердца ✨</p>
-
-      <div class="letter-box">
-        <p>Моя зая, спасибо, что ты есть в моей жизни. Поздравляю тебя с Днём Рождения! Я очень хочу, чтобы наши отношения переросли в ту самую совместную жизнь, о которой мы вместе мечтали.</p>
-        <p>Каждая наша ссора это для меня испытание. Прости меня за моменты, когда я был неправ или ошибался. Но в жизни я понял одно: я ни на секунду не ошибся, когда выбрал тебя, и я очень сильно тебя люблю.</p>
-        <p>Пусть этот день станет для тебя самым лучшим, потому что мы вместе  и будем всегда вместе. Очень люблю тебя, зая моя! ❤️</p>
-        <div class="letter-signature">Твой любящий парень 💕</div>
+      <!-- Экран пароля -->
+      <div id="lockScreen" class="lock-box">
+        <div class="lock-icon">🔐</div>
+        <h2 class="gallery-title">Секретное письмо 💌</h2>
+        <p class="gallery-hint">Подсказка: 4 цифры нашей особой даты (день и месяц) ✨</p>
+        <input id="lockInput" class="lock-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
+        <div id="lockError" class="lock-error"></div>
+        <button id="unlockBtn" class="nav-btn" type="button">Открыть письмо 💖</button>
       </div>
 
-      <div class="gallery-actions">
-        <a href="reasons.html" class="nav-btn btn-secondary">← Назад</a>
-        <button id="celebrateBtn" class="nav-btn" type="button">Запустить салют 💖</button>
+      <!-- Скрытое содержимое письма и купона -->
+      <div id="letterContent" style="display: none;">
+        <img src="celebration.gif" alt="Праздник" class="celebration-gif" />
+
+        <h2 class="gallery-title">С Днём Рождения, моя зая! 💖</h2>
+        <p class="gallery-hint">Несколько слов от всего сердца ✨</p>
+
+        <div class="letter-box">
+          <p>Моя зая, спасибо, что ты есть в моей жизни. Поздравляю тебя с Днём Рождения! Я очень хочу, чтобы наши отношения переросли в ту самую совместную жизнь, о которой мы вместе мечтали.</p>
+          <p>Каждая наша ссора это для меня испытание. Прости меня за моменты, когда я был неправ или ошибался. Но в жизни я понял одно: я ни на секунду не ошибся, когда выбрал тебя, и я очень сильно тебя люблю.</p>
+          <p>Пусть этот день станет для тебя самым лучшим, потому что мы вместе  и будем всегда вместе. Очень люблю тебя, зая моя! ❤️</p>
+          <div class="letter-signature">Твой любящий парень 💕</div>
+        </div>
+
+        <!-- Золотой купон -->
+        <div class="coupon-card">
+          <div class="coupon-badge">ЗОЛОТОЙ БИЛЕТ ✨</div>
+          <div class="coupon-title">Купон на идеальное свидание 🎟️</div>
+          <p class="coupon-desc">Выбери любой вариант и нажми кнопку — я всё организую!</p>
+          <div class="coupon-options">
+            <button type="button" class="coupon-opt selected" data-choice="Романтический ужин 🕯️">Романтический ужин 🕯️</button>
+            <button type="button" class="coupon-opt" data-choice="Вечер кино и вкусняшек 🍿">Кино и вкусняшки 🍿</button>
+            <button type="button" class="coupon-opt" data-choice="Любое твоё желание 🎁">Любое твоё желание 🎁</button>
+          </div>
+          <button id="activateCouponBtn" class="coupon-btn" type="button">Активировать купон ✨</button>
+        </div>
+
+        <div class="gallery-actions">
+          <a href="reasons.html" class="nav-btn btn-secondary">← Назад</a>
+          <button id="celebrateBtn" class="nav-btn" type="button">Запустить салют 💖</button>
+        </div>
       </div>
+
     </div>
   </section>
-
   <!-- Личная записка -->
   <button id="noteBtn" class="note-btn" type="button" title="Маленькая записка">
     <span class="note-icon">💌</span>
@@ -115,7 +228,7 @@
     <div class="note-paper">
       <button id="noteClose" class="note-close" type="button">✕</button>
       <h3 class="note-title">Ваша личная записка 📝</h3>
-      <p class="note-hint">Напишите сюда любое желание или мысль  она сохранится здесь!</p>
+      <p class="note-hint">Напишите сюда любое желание или мысль она сохранится здесь!</p>
       <textarea id="noteTextarea" class="note-textarea" placeholder="Моё желание на этот год..."></textarea>
       <span id="noteSaved" class="note-saved">Сохранено ✨</span>
     </div>
@@ -129,24 +242,69 @@
 
   <script src="script.js"></script>
   <script>
+    // ВПИШИ СЮДА 4 ЦИФРЫ ВАШЕГО ПАРОЛЯ (например, день и месяц)
+    const SECRET_CODE = '0205';
+
+    const lockScreen    = document.getElementById('lockScreen');
+    const letterContent = document.getElementById('letterContent');
+    const lockInput     = document.getElementById('lockInput');
+    const lockError     = document.getElementById('lockError');
+    const unlockBtn     = document.getElementById('unlockBtn');
+
+    function launchHearts() {
+      const emojis = ['💖', '💕', '✨', '🌸', '🥰', '🎉', '❤️'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = '50%';
+        el.style.top = '55%';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 100 + Math.random() * 260;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 80}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    function tryUnlock() {
+      if (lockInput.value.trim() === SECRET_CODE) {
+        lockScreen.style.display = 'none';
+        letterContent.style.display = 'block';
+        launchHearts();
+      } else {
+        lockError.textContent = 'Не тот код, попробуй ещё раз, зая 💕';
+        lockInput.value = '';
+        lockInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    lockInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlock();
+    });
+
+    // Выбор и активация купона
+    let selectedChoice = 'Романтический ужин 🕯️';
+    document.querySelectorAll('.coupon-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.coupon-opt').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedChoice = btn.dataset.choice;
+      });
+    });
+
+    const activateCouponBtn = document.getElementById('activateCouponBtn');
+    activateCouponBtn.addEventListener('click', () => {
+      activateCouponBtn.textContent = `Активировано: ${selectedChoice} ✅`;
+      activateCouponBtn.classList.add('activated');
+      launchHearts();
+    });
+
     const celebrateBtn = document.getElementById('celebrateBtn');
     if (celebrateBtn) {
-      celebrateBtn.addEventListener('click', () => {
-        const emojis = ['💖', '💕', '✨', '🌸', '🥰', '🎉', '❤️'];
-        for (let i = 0; i < 36; i++) {
-          const el = document.createElement('span');
-          el.className = 'burst-heart';
-          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-          el.style.left = '50%';
-          el.style.top = '65%';
-          const angle = Math.random() * Math.PI * 2;
-          const dist = 100 + Math.random() * 260;
-          el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-          el.style.setProperty('--dy', `${Math.sin(angle) * dist - 80}px`);
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 1450);
-        }
-      });
+      celebrateBtn.addEventListener('click', launchHearts);
     }
   </script>
 </body>
