@@ -8,6 +8,46 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .love-timer {
+      background: linear-gradient(135deg, #fff0f6, #ffe3ec);
+      border: 1px solid rgba(255, 107, 157, 0.3);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin: 0 auto 24px;
+      max-width: 420px;
+    }
+    .love-timer-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .love-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .timer-cell {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px 4px;
+      box-shadow: 0 4px 12px rgba(232, 67, 121, 0.1);
+    }
+    .timer-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+    }
+    .timer-unit {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body class="blur-in-start">
 
@@ -29,11 +69,20 @@
       <h1 class="hero-title">С Днём Рождения, <span>прекрасная!</span></h1>
       <p class="hero-subtitle">Я подготовил для Вас небольшой сюрприз ✨</p>
 
+      <div class="love-timer">
+        <div class="love-timer-label">Мы вместе уже 💖</div>
+        <div class="love-timer-grid">
+          <div class="timer-cell"><span id="tDays" class="timer-num">0</span><span class="timer-unit">дней</span></div>
+          <div class="timer-cell"><span id="tHours" class="timer-num">0</span><span class="timer-unit">часов</span></div>
+          <div class="timer-cell"><span id="tMins" class="timer-num">0</span><span class="timer-unit">минут</span></div>
+          <div class="timer-cell"><span id="tSecs" class="timer-num">0</span><span class="timer-unit">секунд</span></div>
+        </div>
+      </div>
+
       <a href="gallery.html" class="nav-btn">Открыть подарок 🎁</a>
       <div class="scroll-hint">↓</div>
     </div>
   </section>
-
   <button id="noteBtn" class="note-btn" type="button" title="Маленькая записка">
     <span class="note-icon">💌</span>
   </button>
@@ -42,7 +91,7 @@
     <div class="note-paper">
       <button id="noteClose" class="note-close" type="button">✕</button>
       <h3 class="note-title">Ваша личная записка 📝</h3>
-      <p class="note-hint">Напишите сюда любое желание или мысль  она сохранится здесь!</p>
+      <p class="note-hint">Напишите сюда любое желание или мысль — она сохранится здесь!</p>
       <textarea id="noteTextarea" class="note-textarea" placeholder="Моё желание на этот год..."></textarea>
       <span id="noteSaved" class="note-saved">Сохранено ✨</span>
     </div>
@@ -54,5 +103,24 @@
   <audio id="bgMusic" src="music.mp3" loop></audio>
 
   <script src="script.js"></script>
+  <script>
+    // ВПИШИ СЮДА ВАШУ ДАТУ (Год-Месяц-ДеньTЧасы:Минуты:Секунды)
+    const START_DATE = new Date('2026-05-02T19:00:00');
+
+    function updateLoveTimer() {
+      const diff = Math.max(0, Date.now() - START_DATE.getTime());
+      const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins  = Math.floor((diff / (1000 * 60)) % 60);
+      const secs  = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('tDays').textContent  = days;
+      document.getElementById('tHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('tMins').textContent  = String(mins).padStart(2, '0');
+      document.getElementById('tSecs').textContent  = String(secs).padStart(2, '0');
+    }
+    updateLoveTimer();
+    setInterval(updateLoveTimer, 1000);
+  </script>
 </body>
 </html>
