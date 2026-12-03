@@ -137,3 +137,28 @@ if (canvas) {
   }
   drawConfetti();
 }
+/* === 4. Сердечки при каждом касании/клике по экрану === */
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button, a, input, textarea')) return;
+  const hearts = ['💖', '💕', '✨', '🌸', '❤️'];
+  for (let i = 0; i < 4; i++) {
+    const spark = document.createElement('span');
+    spark.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    spark.style.position = 'fixed';
+    spark.style.left = `${e.clientX}px`;
+    spark.style.top = `${e.clientY}px`;
+    spark.style.pointerEvents = 'none';
+    spark.style.zIndex = '9999';
+    spark.style.fontSize = `${14 + Math.random() * 10}px`;
+    spark.style.transition = 'transform 0.9s ease-out, opacity 0.9s ease-out';
+    document.body.appendChild(spark);
+
+    const dx = (Math.random() - 0.5) * 90;
+    const dy = -40 - Math.random() * 60;
+    requestAnimationFrame(() => {
+      spark.style.transform = `translate(${dx}px, ${dy}px) scale(1.2)`;
+      spark.style.opacity = '0';
+    });
+    setTimeout(() => spark.remove(), 950);
+  }
+});
